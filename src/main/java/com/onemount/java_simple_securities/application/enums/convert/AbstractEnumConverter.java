@@ -1,5 +1,6 @@
-package com.onemount.java_simple_securities.application.enums;
+package com.onemount.java_simple_securities.application.enums.convert;
 
+import com.onemount.java_simple_securities.application.enums.PersistableEnum;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
@@ -7,10 +8,6 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
-interface PersistableEnum<T> {
-    T getId();
-}
 
 @Converter
 public abstract class AbstractEnumConverter<E extends Enum<E> & PersistableEnum<Integer>>

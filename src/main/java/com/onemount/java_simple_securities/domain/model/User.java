@@ -1,7 +1,6 @@
 package com.onemount.java_simple_securities.domain.model;
 
-import com.onemount.java_simple_securities.application.enums.KycStatusEnums;
-import com.onemount.java_simple_securities.application.enums.StatusEnums;
+import com.onemount.java_simple_securities.application.enums.KycStatusEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -44,15 +43,9 @@ public class User extends AbstractModel {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
-    @Column(name = "image_url")
-    private String imageUrl;
-
     @Column(name = "kyc_status", nullable = false)
-    private KycStatusEnums kycStatus = KycStatusEnums.UN_VERIFY;
+    private KycStatusEnum kycStatus = KycStatusEnum.UN_VERIFY;
 
     @Column(name = "two_fa_enabled")
     private Boolean twoFaEnabled = false;
-
-    @Column(name = "status", nullable = false)
-    private StatusEnums status = StatusEnums.ACTIVE;
 }

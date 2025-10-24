@@ -1,5 +1,6 @@
 package com.onemount.java_simple_securities.domain.model;
 
+import com.onemount.java_simple_securities.application.enums.StatusEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
@@ -27,6 +28,9 @@ public abstract class AbstractModel implements Serializable {
 
     @Column(name = "uuid", nullable = false, unique = true)
     private String uuid = UUID.randomUUID().toString();
+
+    @Column(name = "status", nullable = false)
+    private StatusEnum status = StatusEnum.ACTIVE;
 
     @CreatedBy
     @Column(name = "created_by", updatable = false)
