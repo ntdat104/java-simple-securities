@@ -9,16 +9,26 @@ import java.util.stream.Stream;
 
 @Getter
 public enum OrderStatusEnum implements PersistableEnum<Integer> {
-    OPEN(1, "OPEN"),
-    FILLED(2, "FILLED"),
-    CANCELLED(3, "CANCELLED");
+
+    // Updated Enum Constants ordered as requested with descriptions
+    NEW(1, "NEW", "New order created.", "Lệnh mới được tạo."),
+    PARTIALLY_FILLED(2, "PARTIALLY_FILLED", "The order has been partially filled.", "Lệnh đã được khớp một phần."),
+    FILLED(3, "FILLED", "The order has been completely filled.", "Lệnh đã được khớp hoàn toàn."),
+    CANCELED(4, "CANCELED", "The order has been canceled.", "Lệnh đã bị hủy."),
+    PENDING_CANCEL(5, "PENDING_CANCEL", "A request to cancel the order is pending.", "Yêu cầu hủy lệnh đang chờ xử lý."),
+    REJECTED(6, "REJECTED", "The order has been rejected.", "Lệnh đã bị từ chối."),
+    EXPIRED(7, "EXPIRED", "The order has expired.", "Lệnh đã hết hạn.");
 
     private final Integer id;
     private final String value;
+    private final String descEn;
+    private final String descVi;
 
-    OrderStatusEnum(Integer id, String value) {
+    OrderStatusEnum(Integer id, String value, String descEn, String descVi) {
         this.id = id;
         this.value = value;
+        this.descEn = descEn;
+        this.descVi = descVi;
     }
 
     // --- Generic map builder ---
