@@ -14,11 +14,9 @@ import java.util.Date;
 @Accessors(chain = true)
 @Entity
 @Table(name = "trades", indexes = {
-        @Index(columnList = "user_id"),
-        @Index(columnList = "market_id"),
-        @Index(columnList = "side"),
-        @Index(columnList = "type"),
-        @Index(columnList = "order_status")
+        @Index(columnList = "buy_order_id"),
+        @Index(columnList = "sell_order_id"),
+        @Index(columnList = "trade_time")
 })
 public class Trade extends AbstractModel {
     @Id

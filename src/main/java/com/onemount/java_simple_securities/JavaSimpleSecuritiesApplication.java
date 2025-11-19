@@ -23,30 +23,30 @@ public class JavaSimpleSecuritiesApplication {
         SpringApplication.run(JavaSimpleSecuritiesApplication.class, args);
     }
 
-    @Bean
-    CommandLineRunner initDatabase(UserRepo userRepo) {
-        return args -> {
-            if (userRepo.count() == 0) { // only seed if empty
-                Faker faker = new Faker();
-                var users = new ArrayList<User>();
-                for (int i = 1; i <= 10000; i++) {
-                    users.add(new User()
-                            .setFullName(faker.name().fullName())
-                            .setEmail(faker.internet().emailAddress() + i)
-                            .setPhoneNumber(faker.phoneNumber().subscriberNumber(10))
-                            .setPasswordHash(faker.internet().password()));
-                }
-                userRepo.baseSaveAll(users, 50);
-                userRepo.baseSave(new User()
-                        .setFullName(faker.name().fullName())
-                        .setEmail("abc@gmail.com")
-                        .setPhoneNumber(faker.phoneNumber().phoneNumber())
-                        .setPasswordHash(faker.internet().password()));
-
-                var user = userRepo.findByEmail("abc@gmail.com");
-
-                System.out.println("✅ Seeded 10 random users into H2 database!");
-            }
-        };
-    }
+//    @Bean
+//    CommandLineRunner initDatabase(UserRepo userRepo) {
+//        return args -> {
+//            if (userRepo.count() == 0) { // only seed if empty
+//                Faker faker = new Faker();
+//                var users = new ArrayList<User>();
+//                for (int i = 1; i <= 10000; i++) {
+//                    users.add(new User()
+//                            .setFullName(faker.name().fullName())
+//                            .setEmail(faker.internet().emailAddress() + i)
+//                            .setPhoneNumber(faker.phoneNumber().subscriberNumber(10))
+//                            .setPasswordHash(faker.internet().password()));
+//                }
+//                userRepo.baseSaveAll(users, 50);
+//                userRepo.baseSave(new User()
+//                        .setFullName(faker.name().fullName())
+//                        .setEmail("abc@gmail.com")
+//                        .setPhoneNumber(faker.phoneNumber().phoneNumber())
+//                        .setPasswordHash(faker.internet().password()));
+//
+//                var user = userRepo.findByEmail("abc@gmail.com");
+//
+//                System.out.println("✅ Seeded 10 random users into H2 database!");
+//            }
+//        };
+//    }
 }
